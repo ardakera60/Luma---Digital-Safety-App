@@ -1,0 +1,20 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // User-isolated privacy assessment & preference state
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+
+      match /{subcollection}/{docId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+
+    // Public educational templates (read-only from client)
+    match /public_education/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

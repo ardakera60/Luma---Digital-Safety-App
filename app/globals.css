@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root,
+html[data-theme="dark"] {
+  /* Obsidian + Dark Purple + Electric Violet Cybersecurity Theme */
+  --color-near-black: #08080c;
+  --color-canvas: #08080c;
+  --color-canvas-secondary: #100e19;
+  --color-surface: #141221;
+  --color-surface-elevated: #1b172c;
+  --color-almost-white: #f7f9fa;
+  --color-soft-white: #f2f0f7;
+  --color-text-secondary: #b6b2c9;
+  --color-steel: #868299;
+  --color-graphite: #3f3a54;
+  --color-iron: #352f44;
+  --color-ash: #6c6780;
+  --color-border-hairline: rgba(225, 189, 255, 0.13);
+  --color-border-strong: rgba(225, 189, 255, 0.28);
+  --color-nav-frosted: rgba(12, 10, 20, 0.78);
+  --color-pill-wash: rgba(175, 80, 255, 0.07);
+
+  /* Electric Violet Accent + Semantic Intelligence Tokens */
+  --color-signal-violet: #af50ff;
+  --color-lavender-mist: #e1bdff;
+  --color-luma-blue: #5b9bff;
+  --color-luma-cyan: #53c7c1;
+  --color-luma-success: #36b982;
+  --color-luma-warning: #e6b35a;
+  --color-luma-critical: #db7180;
+}
+
+html[data-theme="light"] {
+  --color-near-black: #f6f8fc;
+  --color-canvas: #f6f8fc;
+  --color-canvas-secondary: #edf2f8;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #f1f5fb;
+  --color-almost-white: #0b1524;
+  --color-soft-white: #132136;
+  --color-text-secondary: #3e516b;
+  --color-steel: #5a6d87;
+  --color-graphite: #cbd5e1;
+  --color-iron: #e2e8f0;
+  --color-ash: #73849b;
+  --color-border-hairline: rgba(11, 21, 36, 0.11);
+  --color-border-strong: rgba(11, 21, 36, 0.24);
+  --color-nav-frosted: rgba(246, 248, 252, 0.82);
+  --color-pill-wash: rgba(11, 21, 36, 0.05);
+
+  --color-signal-violet: #8c30e6;
+  --color-lavender-mist: #6d28d9;
+  --color-luma-blue: #2563eb;
+  --color-luma-cyan: #0f8b85;
+  --color-luma-success: #1b9360;
+  --color-luma-warning: #b87b14;
+  --color-luma-critical: #c24153;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-serif-display: var(--font-lora), Georgia, serif;
+
+  --color-near-black: var(--color-near-black);
+  --color-almost-white: var(--color-almost-white);
+  --color-soft-white: var(--color-soft-white);
+  --color-steel: var(--color-steel);
+  --color-graphite: var(--color-graphite);
+  --color-iron: var(--color-iron);
+  --color-ash: var(--color-ash);
+  --color-signal-violet: var(--color-signal-violet);
+  --color-lavender-mist: var(--color-lavender-mist);
+}
+
+html,
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-almost-white);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+/* Signature Stamped Mono Heading */
+.luma-stamp {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  line-height: 0.95;
+  font-weight: 400;
+}
+
+/* Signature Editorial Italic Serif (for display >= 32px only) */
+.luma-editorial-italic {
+  font-family: var(--font-serif-display);
+  font-style: italic;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+}
+
+/* Shadowless Hairline Card Surface */
+.luma-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-hairline);
+  border-radius: 19.2px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.luma-card-subtle {
+  background-color: var(--color-canvas-secondary);
+  border: 1px solid var(--color-border-hairline);
+  border-radius: 19.2px;
+  transition: border-color 0.2s ease;
+}
+
+/* Rationed Violet Bloom Feature Surface (use at most 1-2 per view) */
+.luma-violet-bloom {
+  background: radial-gradient(
+      120% 120% at 15% 15%,
+      rgba(175, 80, 255, 0.96) 0%,
+      rgba(130, 44, 214, 0.94) 55%,
+      rgba(68, 24, 128, 0.95) 100%
+    );
+  color: #f7f9fa;
+  border-radius: 19.2px;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 99px;
+}
